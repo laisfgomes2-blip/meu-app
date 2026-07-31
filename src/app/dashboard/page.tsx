@@ -11,7 +11,8 @@ import SummaryTab from "@/app/tabs/summary";
 import SettingsTab from "@/app/tabs/settings";
 import PiggyBanksTab from "@/app/tabs/piggy-banks";
 import TasksTab from "@/app/tabs/tasks";
-import { ListChecks, Settings, BarChart3, ReceiptText, PiggyBank as PiggyBankIcon, ClipboardList } from 'lucide-react';
+import ESeAssistantTab from "@/app/tabs/e-se-assistant";
+import { ListChecks, Settings, BarChart3, ReceiptText, PiggyBank as PiggyBankIcon, ClipboardList, Sparkles } from 'lucide-react';
 import {
   payers as mockPayers,
   categories as mockCategories,
@@ -258,6 +259,8 @@ function DashboardPage() {
           />;
       case 'summary':
         return <SummaryTab transactions={transactions} payers={payers} products={products} debts={debts} />;
+      case 'e-se':
+        return <ESeAssistantTab />;
       case 'settings':
         return <SettingsTab
             payers={payers}
@@ -312,6 +315,9 @@ function DashboardPage() {
               </SidebarItem>
               <SidebarItem icon={<BarChart3 />} isActive={activeTab === 'summary'} onClick={() => setActiveTab('summary')}>
                 Resumo
+              </SidebarItem>
+              <SidebarItem icon={<Sparkles />} isActive={activeTab === 'e-se'} onClick={() => setActiveTab('e-se')}>
+                E Se…
               </SidebarItem>
               <SidebarItem icon={<Settings />} isActive={activeTab === 'settings'} onClick={() => setActiveTab('settings')}>
                 Configurações
